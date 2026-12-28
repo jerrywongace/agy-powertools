@@ -300,6 +300,8 @@ if (isDirectRun) {
     onInstallUpdate: ({ version: expectedVersion } = {}) => startUpdate({ currentVersion: version, expectedVersion, channel: settings.get().updateChannel, home: paths.home }),
     onUpdateStatus: () => updateStatus(paths.home, version),
     getDashboard: opts => stop.getAuxDashboard?.(opts),
+    getAgents: () => stop.getAuxAgents?.(),
+    onFocusAgent: id => stop.focusAgent?.(id),
     onApplySettings: patch => stop.applyAuxSettings?.(patch),
     onOpenFullPage: tab => stop.openFullPage?.(tab),
     getAuxTabRequest: () => stop.getAuxTabRequest?.(),
