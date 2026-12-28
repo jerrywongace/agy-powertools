@@ -260,7 +260,8 @@ if (isDirectRun) {
         mode: remoteSsh ? 'ssh-remote' : 'local',
         manualCommand: remoteSsh ? '' : manualLaunchCommand({ home: paths.home }),
         proxy: remoteSsh ? null : inspectProxyRuntime(current, process.env),
-        update: await updateStatus(paths.home, version)
+        update: await updateStatus(paths.home, version),
+        auxTabRequest: stop.getAuxTabRequest?.() || { tab: '', seq: 0 }
       };
     },
     onRelaunch: async () => {
@@ -298,6 +299,10 @@ if (isDirectRun) {
     },
     onInstallUpdate: ({ version: expectedVersion } = {}) => startUpdate({ currentVersion: version, expectedVersion, channel: settings.get().updateChannel, home: paths.home }),
     onUpdateStatus: () => updateStatus(paths.home, version),
+    getDashboard: opts => stop.getAuxDashboard?.(opts),
+    onApplySettings: patch => stop.applyAuxSettings?.(patch),
+    onOpenFullPage: tab => stop.openFullPage?.(tab),
+    getAuxTabRequest: () => stop.getAuxTabRequest?.(),
     handleLocalHtmlPreviewRequest: (req, res) => localHtmlPreview.handleRequest(req, res, isLocalHtmlPreviewEnabled),
     getAllowedWorkspaceRoots: () => remoteSsh ? [] : stop.getAllowedWorkspaceRoots(),
     isOfficePreviewEnabled: () => !remoteSsh && Boolean(settings.get().enabled && settings.get().officePreview)
