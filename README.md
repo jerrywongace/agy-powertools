@@ -1,3 +1,12 @@
+> **Jerry Wong 自定义维护版 (`jerrywongace/agy-powertools`)**
+> 基于上游 [WhiteBr1ck/agy-powertools](https://github.com/WhiteBr1ck/agy-powertools) `v2.20.27`，合入了以下体验改进：
+> - **右侧辅助栏内置完整 Powertools 面板**（概览 / 请求 / 错误 / 额度 / 价格 / 设置 + 更新检查），不再只显示“运行正常 / 检查更新”卡片。
+> - **点击左侧栏 Powertools 不再切走当前对话**（优先激活右侧辅助栏面板；保留 `Ctrl/Cmd+点击` 与「打开完整页」按钮跳转 `/powertools`）。
+> - **克制丝滑微动效**：移除 `±100%` 长距离横推与黑边阴影，改为 `110–150ms` 轻淡入 + 短距微位移与平滑胶囊滑块。
+> - **默认开启右上角标题栏快捷概览**（`titlebarQuickPanel: true`）。
+> - 给上游提交 PR 的纯净分支：[`contribution`](https://github.com/jerrywongace/agy-powertools/tree/contribution)
+
+---
 <div align="center">
   <img src="assets/logo.svg" width="72" height="72" alt="Agy Powertools Logo" />
   <h1>Agy Powertools</h1>
